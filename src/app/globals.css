@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Boje iz logotipa (tamna i svijetla maslinasta) + boje kuglica za paintball
+   i pijesak za airsoft. */
+@theme {
+  --color-night: #12160d;
+  --color-olive-950: #1b2213;
+  --color-olive-900: #25311a;
+  --color-olive-700: #3f5524;
+  --color-olive-500: #5a7a2e;
+  --color-bone: #ebe7d6;
+  --color-bone-dim: #b9b5a3;
+  --color-paint-orange: #ff5b1f;
+  --color-paint-lime: #c8f03c;
+  --color-paint-pink: #ff3d8b;
+  --color-paint-blue: #3cc8f0;
+  --color-sand: #c9b48a;
+  --color-sand-dark: #8a7a57;
+
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Lenis preuzima skrolovanje. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Uvod postoji samo dok ga kapija u <head> drži (data-intro). */
+.intro {
+  display: none;
+}
+html[data-intro] .intro {
+  display: block;
+}
+html[data-intro] [data-nav-logo] {
+  opacity: 0;
+}
+html[data-intro] [data-hero-in] {
+  visibility: hidden;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-paint-lime);
+  color: var(--color-night);
+}
+
+/* Zrno preko tamnih površina, kao na logotipu. */
+/* Element mora sam imati position (relative/absolute). */
+.grain {
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Taktička mreža za airsoft stranu. */
+.tactical-grid {
+  background-image:
+    linear-gradient(to right, rgb(201 180 138 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(201 180 138 / 0.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
