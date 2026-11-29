@@ -1,24 +1,44 @@
 @import "tailwindcss";
 
-/* Boje iz logotipa (tamna i svijetla maslinasta) + boje kuglica za paintball
-   i pijesak za airsoft. */
+/* Skoro crna, topla kost i maslinasta iz logotipa. Narandžasta (blaze) je
+   akcenat koji se koristi rijetko: jedno dugme, jedan pogodak na skici. */
 @theme {
-  --color-night: #12160d;
-  --color-olive-950: #1b2213;
-  --color-olive-900: #25311a;
-  --color-olive-700: #3f5524;
-  --color-olive-500: #5a7a2e;
-  --color-bone: #ebe7d6;
-  --color-bone-dim: #b9b5a3;
-  --color-paint-orange: #ff5b1f;
-  --color-paint-lime: #c8f03c;
-  --color-paint-pink: #ff3d8b;
-  --color-paint-blue: #3cc8f0;
-  --color-sand: #c9b48a;
-  --color-sand-dark: #8a7a57;
+  --color-ink: #0c0d0b;
+  --color-ink-2: #141611;
+  --color-ink-3: #1c1f18;
+  --color-olive: #2a3020;
+  --color-line: #2f3528;
+  --color-brand: #6f8f3a;
+  --color-bone: #ece7da;
+  --color-bone-dim: #a9a594;
+  --color-mute: #6f6d61;
+  --color-blaze: #ff5a1f;
 
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
-  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  /* Skala teksta, mjerena prvo za telefon (375 px), pa raste do desktopa. */
+  --text-hero: clamp(2.9rem, 7.4vw, 6.75rem);
+  --text-hero--line-height: 0.88;
+  --text-h2: clamp(2.1rem, 4.2vw, 3.75rem);
+  --text-h2--line-height: 0.92;
+  --text-h3: clamp(1.65rem, 2.6vw, 2.4rem);
+  --text-h3--line-height: 0.95;
+  --text-statement: clamp(1.35rem, 2.5vw, 2.35rem);
+  --text-statement--line-height: 1.18;
+  --text-lead: clamp(1rem, 1.15vw, 1.125rem);
+  --text-lead--line-height: 1.5;
+  --text-phone: clamp(1.75rem, 3.2vw, 2.6rem);
+  --text-phone--line-height: 1.1;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* Naslovi: Archivo stisnut po širini, težak, malo zbijen. */
+@utility display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: "wdth" 62;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
 }
 
 html {
@@ -45,45 +65,47 @@ html.lenis body {
 html[data-intro] .intro {
   display: block;
 }
-html[data-intro] [data-nav-logo] {
-  opacity: 0;
-}
 html[data-intro] [data-hero-in] {
   visibility: hidden;
 }
 
 body {
-  background: var(--color-night);
+  background: var(--color-ink);
   color: var(--color-bone);
   font-family: var(--font-sans);
+  font-variation-settings: "wdth" 100;
 }
 
 ::selection {
-  background: var(--color-paint-lime);
-  color: var(--color-night);
+  background: var(--color-bone);
+  color: var(--color-ink);
 }
 
-/* Zrno preko tamnih površina, kao na logotipu. */
-/* Element mora sam imati position (relative/absolute). */
-.grain {
-  isolation: isolate;
+/* Filmsko zrno preko snimka i fotografija: šum koji lagano treperi. */
+.film-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: -50%;
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6) infinite;
+  mix-blend-mode: overlay;
 }
-.grain::after {
-  content: "";
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(4%, -7%); }
+  60% { transform: translate(-3%, 8%); }
+  80% { transform: translate(7%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Zatamnjeni rubovi kadra. */
+.vignette {
+  pointer-events: none;
   position: absolute;
   inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.08;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Taktička mreža za airsoft stranu. */
-.tactical-grid {
-  background-image:
-    linear-gradient(to right, rgb(201 180 138 / 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(201 180 138 / 0.12) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgb(0 0 0 / 0.55) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -95,5 +117,8 @@ body {
   *::after {
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
+  }
+  .film-grain {
+    animation: none;
   }
 }

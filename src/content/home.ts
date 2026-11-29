@@ -4,65 +4,40 @@
 
 export type Sport = "paintball" | "airsoft";
 
-/** Poređenje u sekciji "Paintball ili airsoft?". TODO: vlasnik potvrđuje uzrast i opremu za airsoft. */
-export const comparison: { label: string; paintball: string; airsoft: string }[] = [
-  {
-    label: "Čime se puca",
-    paintball: "Kuglice pune boje, 17 mm",
-    airsoft: "Plastične BB kuglice, 6 mm",
-  },
-  {
-    label: "Oružje",
-    paintball: "Marker na zrak",
-    airsoft: "Replike pravih pušaka",
-  },
-  {
-    label: "Kako znaš da si pogođen",
-    paintball: "Ostane fleka boje. Nema rasprave.",
-    airsoft: "Sam vikneš „Hit!“ i izlaziš. Fair play.",
-  },
-  {
-    label: "Kakav je pogodak",
-    paintball: "Jači udarac, ponekad modrica",
-    airsoft: "Blaži, kao štipanje",
-  },
-  {
-    label: "Tempo igre",
-    paintball: "Brz, glasan, šaren",
-    airsoft: "Taktički, sporiji, realističan",
-  },
-  {
-    label: "Najbolje za",
-    paintball: "Rođendane, prvi put, ekipu s posla",
-    airsoft: "Ljubitelje taktike i Counter-Strike igrače",
-  },
-];
-
-export type QuizQuestion = {
-  question: string;
-  answers: { label: string; sport: Sport }[];
+export type Game = {
+  sport: Sport;
+  title: string;
+  line: string;
+  image: { src: string; alt: string };
+  specs: { label: string; value: string }[];
 };
 
-export const quiz: QuizQuestion[] = [
+/** Dvije igre jedna pored druge. TODO: vlasnik potvrđuje uzrast i opremu za airsoft. */
+export const games: Game[] = [
   {
-    question: "Kad te pogode, želiš da…",
-    answers: [
-      { label: "se vidi. Boja ne laže.", sport: "paintball" },
-      { label: "osjetiš što manje.", sport: "airsoft" },
+    sport: "paintball",
+    title: "Paintball",
+    line: "Boja ne laže. Brza, glasna igra u kojoj se svaki pogodak vidi na kombinezonu.",
+    image: { src: "/media/maske-nebo.jpg", alt: "Dva igrača u maskama sa paintball markerima na krovu kasarne" },
+    specs: [
+      { label: "Municija", value: "kuglice sa bojom, 17 mm" },
+      { label: "Oružje", value: "marker na zrak" },
+      { label: "Pogodak", value: "ostane fleka boje" },
+      { label: "Osjećaj", value: "jači udarac, moguća modrica" },
+      { label: "Za koga", value: "rođendani, prvi put, ekipa s posla" },
     ],
   },
   {
-    question: "Tvoja ekipa je više…",
-    answers: [
-      { label: "za haos i smijeh", sport: "paintball" },
-      { label: "za plan i taktiku", sport: "airsoft" },
-    ],
-  },
-  {
-    question: "Oružje treba da izgleda…",
-    answers: [
-      { label: "svejedno, bitno da puca", sport: "paintball" },
-      { label: "kao pravo", sport: "airsoft" },
+    sport: "airsoft",
+    title: "Airsoft",
+    line: "Plan, tišina, pa pogodak. Realne replike i igra na čast: pogođen si kad sam vikneš „Hit!“.",
+    image: { src: "/media/nisan-rusevine.jpg", alt: "Igrač nišani iz ruševina kasarne" },
+    specs: [
+      { label: "Municija", value: "plastične BB kuglice, 6 mm" },
+      { label: "Oružje", value: "replike pravih pušaka" },
+      { label: "Pogodak", value: "igrač ga sam prijavi" },
+      { label: "Osjećaj", value: "blaži, kao štipanje" },
+      { label: "Za koga", value: "taktičari i Counter-Strike ekipa" },
     ],
   },
 ];
@@ -106,30 +81,38 @@ export const gameModes: { name: string; text: string }[] = [
 /** Oprema po igraču (postovi 2022. i 2025.). TODO: lista za airsoft. */
 export const gear = [
   "Zaštitna maska",
+  "Potkapa preko cijele glave",
   "Pancir",
   "Kombinezon",
   "Rukavice",
-  "Potkapa preko cijele glave",
   "Marker ili airsoft puška",
 ];
 
-export type Offer = { id: string; title: string; text: string; facts: { label: string; value: string }[] };
+export type Offer = {
+  id: string;
+  title: string;
+  text: string;
+  image: { src: string; alt: string };
+  facts: { label: string; value: string }[];
+};
 
 export const offers: Offer[] = [
   {
     id: "rodjendani",
     title: "Rođendani",
     text: "Rođendan koji će svi prepričavati. Vi dovedete ekipu, mi spremimo teren, opremu i sudiju.",
+    image: { src: "/media/ploca-ekipa.jpg", alt: "Ekipa u maskama i pancirima ispod betonske ploče" },
     facts: [
       { label: "Uzrast", value: "od TODO godina" },
       { label: "Oprema", value: "za sve goste" },
-      { label: "Torta", value: "vaša. Boja je naša." },
+      { label: "Torta", value: "vaša" },
     ],
   },
   {
     id: "team-building",
     title: "Team building",
     text: "Okupi kolege i pucaj na šefa, legalno. Ekipa Pub Quiz Montenegro je došla u 16 ljudi i otišla sa osmijehom.",
+    image: { src: "/media/krov-objekat.jpg", alt: "Ekipe prolaze pored betonskog objekta na krovu kasarne" },
     facts: [
       { label: "Grupe", value: "do TODO ljudi" },
       { label: "Igra", value: "paintball ili airsoft" },
@@ -140,6 +123,7 @@ export const offers: Offer[] = [
     id: "ekipa",
     title: "Ekipa",
     text: "Nije potreban povod. Skupi drugare, izaberi scenario i dođi.",
+    image: { src: "/media/ekipa-maske.jpg", alt: "Ekipa u maskama i pancirima prije partije" },
     facts: [
       { label: "Minimum", value: "TODO igrača" },
       { label: "Trajanje", value: "oko TODO" },
@@ -168,6 +152,6 @@ export const prices: { sport: Sport; items: { name: string; detail: string; pric
 ];
 
 export const freePlay = {
-  title: "Igraj besplatno",
-  text: "Organizuj ekipu: drugari dobijaju 20% popusta, a ti igraš potpuno besplatno.",
+  title: "Skupi ekipu, igraš besplatno.",
+  text: "Drugari dobijaju 20% popusta, a organizator igra bez plaćanja.",
 };

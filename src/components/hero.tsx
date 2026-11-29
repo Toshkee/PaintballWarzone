@@ -5,13 +5,12 @@ import { site } from "@/content/site";
 import { INTRO_REVEAL, ScrollTrigger, SplitText, gsap, reducedMotion } from "./motion/gsap";
 
 /**
- * Hero: njihov snimak sa terena kasarne (Instagram reel, april 2023) i veliki
- * naslov. Na velikom ekranu snimak stoji kao visoki kadar desno, jer je
- * izvor vertikalan; na telefonu popuni cijeli ekran iza teksta.
+ * Hero: njihov snimak sa terena kasarne preko cijelog ekrana. Na velikom
+ * ekranu ide vodoravna montaža, na telefonu vertikalna (scripts/video.sh).
  *
- * Ispod zavjese uvoda kadar se otvara odozdo, a naslov izlazi red po red.
- * Dok se skroluje, kadar se lagano pomjera i približava. Uz smanjene pokrete
- * snimak ne kreće sam, a dugme za pauzu je uvijek tu.
+ * Ispod uvoda naslov izlazi red po red. Dok se skroluje, kadar se uvuče u
+ * zaobljen okvir i malo udalji, a tekst ode nagore. Uz smanjene pokrete
+ * snimak ne kreće sam; dugme za pauzu je uvijek tu.
  */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -24,7 +23,7 @@ export function Hero() {
     v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }, []);
 
-  /* Ulaz ispod zavjese uvoda. Bez uvoda (druga posjeta) sve je odmah tu. */
+  /* Ulaz ispod uvoda. Bez uvoda (druga posjeta) sve je odmah tu. */
   useEffect(() => {
     const node = root.current;
     if (!node || !document.documentElement.dataset.intro || reducedMotion()) return;
@@ -36,10 +35,9 @@ export function Hero() {
         gsap.set(q("[data-hero-in]"), { visibility: "visible" });
         const split = SplitText.create(q("[data-hero-title]")[0], { type: "lines", mask: "lines" });
         splits.push(split);
-        gsap.from(split.lines, { yPercent: 110, duration: 1.3, stagger: 0.09, ease: "expo.out", delay: 0.25 });
-        gsap.from(q("[data-frame]"), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" });
-        gsap.from(q("[data-frame] video"), { scale: 1.35, duration: 2, ease: "expo.out" });
-        gsap.from(q("[data-hero-fade]"), { y: 24, opacity: 0, duration: 1, stagger: 0.07, ease: "expo.out", delay: 0.7 });
+        gsap.from(split.lines, { yPercent: 105, duration: 1.4, stagger: 0.1, ease: "expo.out", delay: 0.55 });
+        gsap.from(q("[data-hero-fade]"), { y: 20, opacity: 0, duration: 1.1, stagger: 0.08, ease: "expo.out", delay: 0.9 });
+        gsap.from(q("[data-media] video"), { scale: 1.18, duration: 2.6, ease: "expo.out" });
       }, node);
     };
     window.addEventListener(INTRO_REVEAL, play, { once: true });
@@ -50,15 +48,20 @@ export function Hero() {
     };
   }, []);
 
-  /* Skrol: kadar se pomjera sporije od strane i približava se. */
+  /* Skrol: kadar se uvlači u okvir, tekst odlazi brže od snimka. */
   useEffect(() => {
     const node = root.current;
     if (!node || reducedMotion()) return;
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(node);
       const scrollTrigger = { trigger: node, start: "top top", end: "bottom top", scrub: true };
-      gsap.to(q("[data-frame] video"), { scale: 1.12, yPercent: 6, ease: "none", scrollTrigger });
-      gsap.to(q("[data-hero-copy]"), { yPercent: -18, ease: "none", scrollTrigger: { ...scrollTrigger } });
+      gsap.fromTo(
+        q("[data-media]"),
+        { clipPath: "inset(0vh 0vw 0vh 0vw round 0px)" },
+        { clipPath: "inset(6vh 4vw 0vh 4vw round 28px)", ease: "none", scrollTrigger },
+      );
+      gsap.to(q("[data-media] video"), { scale: 1.08, yPercent: 8, ease: "none", scrollTrigger: { ...scrollTrigger } });
+      gsap.to(q("[data-hero-copy]"), { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { ...scrollTrigger, end: "60% top" } });
     }, node);
     return () => ctx.revert();
   }, []);
@@ -74,7 +77,7 @@ export function Hero() {
       end: "bottom top",
       onToggle: (self) => {
         if (!self.isActive) v.pause();
-        else if (v.dataset.wanted === "1") v.play().catch(() => {});
+        else if (v.dataset.wanted === "1" && !reducedMotion()) v.play().catch(() => {});
       },
     });
     return () => trigger.kill();
@@ -94,85 +97,71 @@ export function Hero() {
   };
 
   return (
-    <section
-      ref={root}
-      aria-labelledby="hero-title"
-      className="relative isolate min-h-svh overflow-hidden md:grid md:grid-cols-[minmax(0,1fr)_auto] md:bg-olive-900"
-    >
-      {/* Kadar: na telefonu pozadina cijelog heroja, na velikom ekranu visoki prozor desno. */}
-      <div
-        data-frame
-        className="absolute inset-0 -z-10 overflow-hidden md:relative md:inset-auto md:z-0 md:h-svh md:w-[min(56.25svh,42vw)]"
-      >
+    <section ref={root} data-hero aria-labelledby="hero-title" className="relative isolate h-svh min-h-[36rem] overflow-hidden">
+      <div data-media className="absolute inset-0 -z-10 overflow-hidden bg-ink">
         <video
           ref={video}
           data-wanted="1"
           muted
           loop
           playsInline
-          preload="metadata"
-          poster="/video/hero-poster.jpg"
-          aria-label="Snimak sa terena: ekipa u maskama na krovu stare kasarne"
+          preload="auto"
+          poster="/video/hero-wide.jpg"
+          aria-label="Snimak sa terena: ekipe u maskama na krovu stare kasarne"
           className="size-full object-cover"
         >
-          <source src="/video/hero-540.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/video/hero-720.mp4" type="video/mp4" />
+          <source src="/video/hero-tall.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)" />
+          <source src="/video/hero-wide.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/65 to-night/15 md:hidden" />
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={playing ? "Pauziraj snimak" : "Pusti snimak"}
-          className="absolute top-24 right-4 z-10 grid size-10 place-items-center rounded-full bg-night/60 text-bone backdrop-blur-sm transition-colors hover:bg-night md:top-auto md:right-5 md:bottom-5"
-        >
-          {playing ? (
-            <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
-              <path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
-              <path d="M5 3l8 5-8 5z" fill="currentColor" />
-            </svg>
-          )}
-        </button>
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+          <div className="film-grain" />
+        </div>
+        <div aria-hidden="true" className="vignette" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/40" />
       </div>
 
-      <div
-        data-hero-copy
-        className="flex min-h-svh flex-col justify-end px-5 pt-32 pb-12 md:order-first md:px-10 md:pb-14 lg:px-14"
-      >
-        <div data-hero-in>
-          <h1
-            id="hero-title"
-            data-hero-title
-            className="font-display text-[clamp(3.6rem,10.5vw,11rem)] leading-[0.82] font-extrabold tracking-[-0.01em] uppercase"
-          >
-            <span className="text-paint-lime">Paintball</span>
+      <div data-hero-copy className="flex h-full flex-col justify-end px-5 pb-24 md:px-10 md:pb-12 lg:px-14">
+        <div data-hero-in className="grid items-end gap-6 lg:grid-cols-[1fr_auto] lg:gap-16">
+          <h1 id="hero-title" data-hero-title className="display text-hero">
+            Paintball
             <br />i airsoft
-            <br />u Podgorici
           </h1>
-          <div className="mt-8 flex flex-col gap-8 md:mt-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-            <p data-hero-fade className="max-w-md text-lg text-bone/90 md:text-xl">
-              Teren je stara kasarna kod Milenijuma. Opremu dobijaš na licu mjesta, ti samo dovedi ekipu.
+          <div className="max-w-sm lg:pb-4">
+            <p data-hero-fade className="text-lead text-bone/90">
+              Stara kasarna kod Milenijuma, Podgorica. Opremu dobijaš na licu mjesta, ti samo dovedi ekipu.
             </p>
-            <div data-hero-fade className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
                 data-magnet="0.2"
                 href={site.phone.viber}
-                className="bg-paint-lime px-6 py-4 font-display text-lg font-bold tracking-wider text-night uppercase transition-colors hover:bg-bone"
+                className="bg-blaze px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-bone"
               >
                 Rezerviši termin
               </a>
-              <a
-                href={site.phone.tel}
-                className="font-display text-lg font-bold tracking-wider text-bone underline decoration-bone/30 underline-offset-8 transition-colors hover:decoration-paint-lime"
-              >
+              <a href={site.phone.tel} className="font-mono text-sm text-bone/85 transition-colors hover:text-bone">
                 {site.phone.display}
               </a>
             </div>
           </div>
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={playing ? "Pauziraj snimak" : "Pusti snimak"}
+        className="absolute top-24 right-5 z-10 md:top-28 grid size-9 place-items-center rounded-full border border-bone/30 text-bone/80 transition-colors hover:border-bone hover:text-bone md:right-10 lg:right-14"
+      >
+        {playing ? (
+          <svg viewBox="0 0 16 16" className="size-3" aria-hidden="true">
+            <path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 16 16" className="size-3" aria-hidden="true">
+            <path d="M5 3l8 5-8 5z" fill="currentColor" />
+          </svg>
+        )}
+      </button>
     </section>
   );
 }

@@ -98,38 +98,40 @@ export function GameModes() {
   }, []);
 
   return (
-    <section ref={root} id="scenariji" aria-labelledby="scenariji-title" className="grain relative bg-olive-900">
-      <div data-pin className="flex min-h-svh flex-col justify-center overflow-hidden py-24 lg:pt-28 lg:pb-16">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-6 px-5">
-          <h2 id="scenariji-title" data-rise className="font-display text-5xl font-extrabold uppercase md:text-7xl">
-            Izaberi misiju
+    <section ref={root} id="scenariji" aria-labelledby="scenariji-title" className="relative border-y border-line bg-ink-2">
+      <div data-pin className="flex flex-col justify-center overflow-hidden py-20 md:py-28 lg:min-h-svh lg:pt-28 lg:pb-16">
+        <div className="flex w-full flex-wrap items-end justify-between gap-8 px-5 md:px-10 lg:px-14">
+          <h2 id="scenariji-title" data-rise className="display text-h2">
+            Osam
+            <br />
+            scenarija
           </h2>
           <div className="w-full max-w-sm">
             <p className="text-bone/80">
-              Osam scenarija za obje igre. Sudija objasni pravila prije svake partije, a mijenjate ih koliko hoćete.
+              Za obje igre, na istom terenu. Sudija objasni pravila prije svake partije, a mijenjate ih koliko hoćete.
             </p>
-            <div aria-hidden="true" className="mt-4 h-0.5 bg-bone/15">
-              <div data-progress className="h-full origin-left scale-x-[0.08] bg-paint-lime" />
+            <div aria-hidden="true" className="mt-5 h-px bg-line">
+              <div data-progress className="h-full origin-left scale-x-[0.08] bg-bone" />
             </div>
           </div>
         </div>
 
         <ol
           data-track
-          className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 [scrollbar-width:none] lg:px-[max(1.25rem,calc((100vw-80rem)/2+1.25rem))]"
+          className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 scroll-px-5 [scrollbar-width:none] md:px-10 lg:px-14"
         >
           {gameModes.map((mode) => (
             <li
               key={mode.name}
               data-mission
-              className="flex w-[82vw] shrink-0 snap-start flex-col border border-bone/20 bg-night sm:w-[25rem]"
+              className="flex w-[82vw] shrink-0 snap-start flex-col border border-line bg-ink sm:w-[26rem]"
             >
-              <div className="border-b border-bone/15 p-5">
+              <div className="border-b border-line p-6">
                 <FieldDiagram mode={mode.name} />
               </div>
               <div className="p-6">
-                <h3 className="font-display text-3xl font-extrabold tracking-wide uppercase">{mode.name}</h3>
-                <p className="mt-2 text-bone/80">{mode.text}</p>
+                <h3 className="display text-h3">{mode.name}</h3>
+                <p className="mt-3 leading-snug text-bone/75">{mode.text}</p>
               </div>
             </li>
           ))}

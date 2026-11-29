@@ -1,21 +1,23 @@
 import { isConcept, navigation, site } from "@/content/site";
+import { MobileMenu } from "./mobile-menu";
 
 export function SiteHeader() {
   return (
-    <header data-header className="fixed inset-x-0 top-0 z-50 border-b border-bone/10 bg-night/85 backdrop-blur-md">
+    <header
+      data-header
+      className="fixed inset-x-0 top-0 z-50 transition-colors duration-500 data-[solid]:bg-ink/85 data-[solid]:backdrop-blur-md"
+    >
       {isConcept && (
-        <p className="bg-paint-lime py-1 text-center font-display text-xs font-bold tracking-[0.2em] text-night uppercase">
-          Koncept · vaky.me
-        </p>
+        <p className="bg-ink-3 py-1 text-center font-mono text-[0.68rem] text-bone-dim">Koncept · vaky.me</p>
       )}
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5">
+      <div className="flex h-14 items-center justify-between gap-6 px-5 md:h-20 md:px-10 lg:px-14">
         <a href="#" className="flex items-center gap-3" aria-label={`${site.name}, na vrh`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img data-nav-logo src="/brand/badge-paintball.jpg" alt="" width={40} height={40} className="size-10 rounded-full" />
-          <span className="font-display text-xl font-extrabold tracking-wider uppercase">Warzone</span>
+          <img src="/brand/badge-paintball.jpg" alt="" width={36} height={36} className="size-8 rounded-full md:size-9" />
+          <span className="display text-xl md:text-2xl">Warzone</span>
         </a>
         <nav aria-label="Glavna navigacija" className="hidden lg:block">
-          <ul className="flex gap-7 font-display text-sm font-semibold tracking-wider text-bone-dim uppercase">
+          <ul className="flex gap-8 text-sm text-bone/75">
             {navigation.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="transition-colors hover:text-bone">
@@ -25,13 +27,19 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <a
-          data-magnet="0.2"
-          href={site.phone.viber}
-          className="bg-paint-lime px-4 py-2 font-display text-sm font-bold tracking-wider text-night uppercase transition-colors hover:bg-bone"
-        >
-          Rezerviši
-        </a>
+        <div className="flex items-center gap-6">
+          <a href={site.phone.tel} className="hidden font-mono text-sm text-bone/75 hover:text-bone md:block">
+            {site.phone.display}
+          </a>
+          <a
+            data-magnet="0.2"
+            href={site.phone.viber}
+            className="hidden border border-bone/40 px-4 py-2 text-sm font-medium md:inline-block transition-colors hover:border-bone hover:bg-bone hover:text-ink"
+          >
+            Rezerviši
+          </a>
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

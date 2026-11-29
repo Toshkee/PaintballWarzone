@@ -19,5 +19,9 @@ export function finePointer(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 }
 
+/** Meni za telefon traži da strana stane ispod njega, i da nastavi kad se zatvori. */
+export const SCROLL_LOCK = "wz:scroll-lock";
+export const SCROLL_UNLOCK = "wz:scroll-unlock";
+
 /** Uvod je počeo da se diže (ili ga nema u ovoj posjeti): hero može da izađe. */
 export const INTRO_REVEAL = "wz:intro-reveal";

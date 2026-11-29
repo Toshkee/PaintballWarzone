@@ -8,7 +8,7 @@ export const site = {
   url: "https://paintballwarzone.me", // TODO: pravi domen
   description:
     "Paintball i airsoft u Podgorici. Rođendani, team building i igra sa ekipom na terenu stare kasarne. Oprema uključena.",
-  themeColor: "#12160d",
+  themeColor: "#0c0d0b",
   phone: {
     display: "069 838 200",
     tel: `tel:+${phoneDigits}`,
@@ -29,9 +29,9 @@ export const site = {
 } as const;
 
 export const navigation = [
-  { href: "#razlika", label: "Paintball ili airsoft" },
+  { href: "#razlika", label: "Igre" },
   { href: "#scenariji", label: "Scenariji" },
-  { href: "#ponuda", label: "Rođendani i team building" },
+  { href: "#ponuda", label: "Ponuda" },
   { href: "#cijene", label: "Cijene" },
   { href: "#lokacija", label: "Lokacija" },
 ] as const;

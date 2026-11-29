@@ -2,18 +2,15 @@ import { site } from "@/content/site";
 
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden pt-20 pb-28 md:pb-14">
-      <p
-        data-rise
-        aria-hidden="true"
-        className="px-3 text-center font-display text-[24vw] leading-[0.8] font-extrabold tracking-tight text-olive-900 uppercase"
-      >
-        Warzone
-      </p>
-      <div className="mx-auto mt-10 flex max-w-7xl flex-wrap items-center justify-between gap-6 border-t border-bone/15 px-5 pt-8 text-sm text-bone-dim">
-        <p>
-          © {new Date().getFullYear()} {site.name}
-        </p>
+    <footer className="border-t border-line px-5 pt-10 pb-28 text-sm text-bone-dim md:px-10 md:pb-10 lg:px-14">
+      <div className="flex flex-wrap items-center justify-between gap-6">
+        <div className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/badge-paintball.jpg" alt="" width={28} height={28} className="size-7 rounded-full" />
+          <p>
+            © {new Date().getFullYear()} {site.name}
+          </p>
+        </div>
         <ul className="flex flex-wrap gap-6">
           <li><a className="hover:text-bone" href={site.instagram.paintball}>Instagram · Paintball</a></li>
           <li><a className="hover:text-bone" href={site.instagram.airsoft}>Instagram · Airsoft</a></li>

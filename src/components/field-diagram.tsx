@@ -13,13 +13,13 @@ type Mark =
   | { t: "label"; x: number; y: number; text: string };
 
 const color: Record<Team, string> = {
-  a: "var(--color-paint-lime)",
-  b: "var(--color-paint-orange)",
-  neutral: "var(--color-bone)",
-  zombie: "var(--color-paint-pink)",
+  a: "var(--color-bone)",
+  b: "var(--color-blaze)",
+  neutral: "var(--color-bone-dim)",
+  zombie: "var(--color-brand)",
 };
 
-/** Teren 200 × 120: ekipa A (zelena) lijevo, ekipa B (narandžasta) desno. */
+/** Teren 200 × 120: tvoja ekipa (kost) lijevo, protivnik (narandžasta) desno. */
 const plans: Record<string, Mark[]> = {
   Deathmatch: [
     { t: "cover", x: 92, y: 18, w: 16, h: 12 },
@@ -154,12 +154,12 @@ export function FieldDiagram({ mode }: { mode: string }) {
           </marker>
         ))}
         <pattern id={`${id}-hatch`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <path d="M0 0V6" stroke="var(--color-paint-orange)" strokeWidth="1" opacity="0.35" />
+          <path d="M0 0V6" stroke="var(--color-blaze)" strokeWidth="1" opacity="0.35" />
         </pattern>
       </defs>
 
       {/* Teren */}
-      <rect x="1" y="1" width="198" height="118" fill="none" stroke="var(--color-bone)" strokeOpacity="0.25" />
+      <rect x="1" y="1" width="198" height="118" fill="none" stroke="var(--color-bone)" strokeOpacity="0.18" />
       <path d="M100 1V119" stroke="var(--color-bone)" strokeOpacity="0.15" strokeDasharray="3 4" />
 
       {marks.map((m, i) => {
@@ -205,7 +205,7 @@ export function FieldDiagram({ mode }: { mode: string }) {
                 fontSize="12"
                 fontWeight="700"
                 fill="var(--color-bone)"
-                fontFamily="var(--font-display)"
+                fontFamily="var(--font-mono)"
               >
                 {m.text}
               </text>
@@ -218,7 +218,7 @@ export function FieldDiagram({ mode }: { mode: string }) {
                 d={m.d}
                 fill="none"
                 stroke={color[m.team]}
-                strokeWidth="1.6"
+                strokeWidth="1.4"
                 strokeDasharray={m.dashed ? "3 3" : undefined}
                 markerEnd={`url(#${id}-${m.team})`}
               />

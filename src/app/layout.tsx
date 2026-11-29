@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { INTRO_GATE } from "@/components/motion/intro-gate";
 import { isConcept, site } from "@/content/site";
 import "./globals.css";
 
-// Barlow Condensed je blizu DIN slova iz logotipa "WARZONE".
-const display = Barlow_Condensed({
-  weight: ["600", "700", "800"],
+// Archivo sa osom širine: uski i teški za naslove, normalni za tekst. Jedna porodica, jedan glas.
+const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-barlow-condensed",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const sans = Barlow({
-  weight: ["400", "500", "600"],
+// Mono samo za podatke: specifikacije, cijene, telefon.
+const mono = JetBrains_Mono({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-barlow",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "sr_ME",
     siteName: site.name,
+    images: ["/media/krov-objekat.jpg"],
   },
 };
 
@@ -44,7 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html
       lang="sr-Latn-ME"
-      className={`${display.variable} ${sans.variable} antialiased`}
+      className={`${archivo.variable} ${mono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -54,7 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <a
           href="#sadrzaj"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:bg-paint-lime focus:px-4 focus:py-3 focus:text-night"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:bg-bone focus:px-4 focus:py-3 focus:text-ink"
         >
           Preskoči na sadržaj
         </a>

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { INTRO_REVEAL, ScrollTrigger, SplitText, finePointer, gsap, reducedMotion } from "./gsap";
+import { INTRO_REVEAL, SCROLL_LOCK, SCROLL_UNLOCK, ScrollTrigger, SplitText, finePointer, gsap, reducedMotion } from "./gsap";
 
 /**
  * Režija cijele strane: glatko skrolovanje i opšti efekti po atributima.
@@ -28,15 +28,24 @@ export function MotionStage() {
     /* Uvod drži stranu mirnom dok se zavjesa ne digne. */
     if (document.documentElement.dataset.intro) lenis.stop();
     const release = () => lenis.start();
+    const hold = () => lenis.stop();
     window.addEventListener(INTRO_REVEAL, release);
+    window.addEventListener(SCROLL_LOCK, hold);
+    window.addEventListener(SCROLL_UNLOCK, release);
 
     const belowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.9;
 
     const ctx = gsap.context(() => {
-      /* Zaglavlje se skloni dok se skroluje nadolje, vrati se čim krene nagore. */
+      /* Zaglavlje: providno preko heroja, puno ispod njega; skloni se dok se
+         skroluje nadolje, vrati se čim krene nagore. */
       const header = document.querySelector<HTMLElement>("[data-header]");
       let hidden = false;
       if (header) {
+        ScrollTrigger.create({
+          start: () => window.innerHeight * 0.85,
+          end: "max",
+          onToggle: (self) => header.toggleAttribute("data-solid", self.isActive),
+        });
         ScrollTrigger.create({
           start: 0,
           end: "max",
@@ -57,6 +66,15 @@ export function MotionStage() {
           { yPercent: speed * 12 },
           { yPercent: speed * -12, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
         );
+      });
+
+      /* Fotografije se otvaraju odozdo, slika unutra se malo smiri. */
+      gsap.utils.toArray<HTMLElement>("[data-unveil]").forEach((frame) => {
+        const img = frame.querySelector("img");
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(frame, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" });
+        if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 0.1);
+        ScrollTrigger.create({ trigger: frame, start: "top 85%", once: true, onEnter: () => tl.play() });
       });
 
       /* Brojevi telefona se "slože" kad stignu na ekran. */
@@ -167,6 +185,8 @@ export function MotionStage() {
       ctx.revert();
       magnets.forEach((undo) => undo());
       window.removeEventListener(INTRO_REVEAL, release);
+      window.removeEventListener(SCROLL_LOCK, hold);
+      window.removeEventListener(SCROLL_UNLOCK, release);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
