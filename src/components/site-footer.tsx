@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line px-5 pt-10 pb-28 text-sm text-bone-dim md:px-10 md:pb-10 lg:px-14">
+    <footer className="border-t border-line bg-ink px-5 pt-10 pb-28 text-sm text-bone-dim md:px-10 md:pb-10 lg:px-14">
       <div className="flex flex-wrap items-center justify-between gap-6">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}

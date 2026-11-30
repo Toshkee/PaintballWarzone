@@ -2,7 +2,6 @@ import { Faq } from "@/components/faq";
 import { GameModes } from "@/components/game-modes";
 import { Games } from "@/components/games";
 import { Hero } from "@/components/hero";
-import { Intro } from "@/components/intro";
 import { Location } from "@/components/location";
 import { MobileContactBar } from "@/components/mobile-contact-bar";
 import { MotionStage } from "@/components/motion/stage";
@@ -13,9 +12,8 @@ import { SiteHeader } from "@/components/site-header";
 export default function Home() {
   return (
     <>
-      <Intro />
       <SiteHeader />
-      <main id="sadrzaj">
+      <main id="sadrzaj" className="overflow-x-clip">
         <Hero />
         <Games />
         <Offers />

@@ -2,12 +2,12 @@ import { site } from "@/content/site";
 import { ChatButtons } from "./book-link";
 
 /**
- * Teren i kontakt: široka fotografija terena koja se pomjera sporije od
- * strane (data-speed), preko nje naziv lokacije, ispod kontakt.
+ * Teren i kontakt, tamni kraj strane: široka fotografija terena koja se
+ * pomjera sporije od strane (data-speed), preko nje naziv lokacije, ispod kontakt.
  */
 export function Location() {
   return (
-    <section id="lokacija" aria-labelledby="lokacija-title">
+    <section id="lokacija" aria-labelledby="lokacija-title" className="bg-ink text-bone">
       <div className="relative h-[60svh] min-h-[22rem] md:h-[80svh] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -20,16 +20,12 @@ export function Location() {
           decoding="async"
           className="absolute inset-x-0 -top-[12%] h-[124%] w-full object-cover"
         />
-        <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-          <div className="film-grain" />
-        </div>
-        <div aria-hidden="true" className="vignette" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/50" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 px-5 pb-12 md:px-10 lg:px-14">
           <h2 id="lokacija-title" data-rise className="display text-h2">
             Stara kasarna
             <br />
-            kod Milenijuma
+            kod Milenijuma.
           </h2>
         </div>
       </div>

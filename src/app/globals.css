@@ -1,42 +1,51 @@
 @import "tailwindcss";
 
-/* Skoro crna, topla kost i maslinasta iz logotipa. Narandžasta (blaze) je
-   akcenat koji se koristi rijetko: jedno dugme, jedan pogodak na skici. */
+/*
+ * Boja na betonu. Podloga je siva kao beton njihove kasarne, tekst skoro
+ * crn, a boja se pojavljuje samo tamo gdje je pogodak: fleka na snimku,
+ * cijena napisana na fleki. Neon je kao na njihovim Instagram postovima.
+ * Tamne sekcije (scenariji, kontakt) daju ritam.
+ */
 @theme {
+  --color-concrete: #d5d2ca;
+  --color-concrete-2: #c8c4ba;
   --color-ink: #0c0d0b;
   --color-ink-2: #141611;
-  --color-ink-3: #1c1f18;
-  --color-olive: #2a3020;
   --color-line: #2f3528;
-  --color-brand: #6f8f3a;
   --color-bone: #ece7da;
   --color-bone-dim: #a9a594;
-  --color-mute: #6f6d61;
+  --color-brand: #6f8f3a;
+
+  --color-paint-lime: #c9f227;
+  --color-paint-pink: #ff3d8d;
   --color-blaze: #ff5a1f;
 
   /* Skala teksta, mjerena prvo za telefon (375 px), pa raste do desktopa. */
-  --text-hero: clamp(2.9rem, 7.4vw, 6.75rem);
-  --text-hero--line-height: 0.88;
-  --text-h2: clamp(2.1rem, 4.2vw, 3.75rem);
-  --text-h2--line-height: 0.92;
-  --text-h3: clamp(1.65rem, 2.6vw, 2.4rem);
-  --text-h3--line-height: 0.95;
+  --text-hero: clamp(4rem, 12vw, 11.5rem);
+  --text-hero--line-height: 0.84;
+  --text-h2: clamp(2.75rem, 7vw, 6.5rem);
+  --text-h2--line-height: 0.88;
+  --text-h3: clamp(2rem, 3.6vw, 3.25rem);
+  --text-h3--line-height: 0.92;
+  --text-card: clamp(1.75rem, 2.2vw, 2.25rem);
+  --text-card--line-height: 0.95;
+  --text-price: clamp(2.5rem, 4vw, 3.75rem);
+  --text-price--line-height: 1;
   --text-lead: clamp(1rem, 1.15vw, 1.125rem);
   --text-lead--line-height: 1.5;
   --text-phone: clamp(1.75rem, 3.2vw, 2.6rem);
   --text-phone--line-height: 1.1;
 
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-/* Naslovi: Archivo stisnut po širini, težak, malo zbijen. */
+/* Naslovi: Bricolage na najvećoj optičkoj veličini, težak, malo stisnut. */
 @utility display {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-variation-settings: "wdth" 62;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-variation-settings: "opsz" 96, "wdth" 82;
   font-weight: 800;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
+  letter-spacing: -0.04em;
 }
 
 html {
@@ -56,54 +65,15 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-/* Uvod postoji samo dok ga kapija u <head> drži (data-intro). */
-.intro {
-  display: none;
-}
-html[data-intro] .intro {
-  display: block;
-}
-html[data-intro] [data-hero-in] {
-  visibility: hidden;
-}
-
 body {
-  background: var(--color-ink);
-  color: var(--color-bone);
+  background: var(--color-concrete);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  font-variation-settings: "wdth" 100;
 }
 
 ::selection {
-  background: var(--color-bone);
-  color: var(--color-ink);
-}
-
-/* Filmsko zrno preko snimka i fotografija: šum koji lagano treperi. */
-.film-grain {
-  pointer-events: none;
-  position: absolute;
-  inset: -50%;
-  opacity: 0.11;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.9s steps(6) infinite;
-  mix-blend-mode: overlay;
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-6%, 4%); }
-  40% { transform: translate(4%, -7%); }
-  60% { transform: translate(-3%, 8%); }
-  80% { transform: translate(7%, -2%); }
-  100% { transform: translate(0, 0); }
-}
-
-/* Zatamnjeni rubovi kadra. */
-.vignette {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgb(0 0 0 / 0.55) 100%);
+  background: var(--color-ink);
+  color: var(--color-concrete);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,8 +85,5 @@ body {
   *::after {
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
-  }
-  .film-grain {
-    animation: none;
   }
 }

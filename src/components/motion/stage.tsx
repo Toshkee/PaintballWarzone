@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { INTRO_REVEAL, SCROLL_LOCK, SCROLL_UNLOCK, ScrollTrigger, SplitText, finePointer, gsap, reducedMotion } from "./gsap";
+import { SCROLL_LOCK, SCROLL_UNLOCK, ScrollTrigger, SplitText, finePointer, gsap, reducedMotion } from "./gsap";
 
 /**
  * Režija cijele strane: glatko skrolovanje i opšti efekti po atributima.
@@ -24,27 +24,19 @@ export function MotionStage() {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
-    /* Uvod drži stranu mirnom dok se zavjesa ne digne. */
-    if (document.documentElement.dataset.intro) lenis.stop();
+    /* Otvoren meni drži stranu mirnom. */
     const release = () => lenis.start();
     const hold = () => lenis.stop();
-    window.addEventListener(INTRO_REVEAL, release);
     window.addEventListener(SCROLL_LOCK, hold);
     window.addEventListener(SCROLL_UNLOCK, release);
 
     const belowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.9;
 
     const ctx = gsap.context(() => {
-      /* Zaglavlje: providno preko heroja, puno ispod njega; skloni se dok se
-         skroluje nadolje, vrati se čim krene nagore. */
+      /* Zaglavlje se skloni dok se skroluje nadolje, vrati se čim krene nagore. */
       const header = document.querySelector<HTMLElement>("[data-header]");
       let hidden = false;
       if (header) {
-        ScrollTrigger.create({
-          start: () => window.innerHeight * 0.85,
-          end: "max",
-          onToggle: (self) => header.toggleAttribute("data-solid", self.isActive),
-        });
         ScrollTrigger.create({
           start: 0,
           end: "max",
@@ -179,7 +171,6 @@ export function MotionStage() {
       splits.forEach((split) => split.revert());
       ctx.revert();
       magnets.forEach((undo) => undo());
-      window.removeEventListener(INTRO_REVEAL, release);
       window.removeEventListener(SCROLL_LOCK, hold);
       window.removeEventListener(SCROLL_UNLOCK, release);
       gsap.ticker.remove(raf);

@@ -56,7 +56,7 @@ export function MobileMenu() {
           aria-modal="true"
           aria-label="Meni"
           data-lenis-prevent
-          className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-ink px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden"
+          className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-concrete px-5 text-ink pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden"
         >
           <div className="flex h-11 items-center justify-between">
             <span className="display text-2xl">Warzone</span>
@@ -68,9 +68,9 @@ export function MobileMenu() {
             </button>
           </div>
           <nav aria-label="Sekcije" className="mt-10">
-            <ul className="border-t border-line">
+            <ul className="border-t border-ink/20">
               {navigation.map((item, i) => (
-                <li key={item.href} className="border-b border-line">
+                <li key={item.href} className="border-b border-ink/20">
                   <a
                     ref={i === 0 ? firstLink : undefined}
                     href={item.href}

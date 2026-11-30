@@ -16,7 +16,7 @@ const color: Record<Team, string> = {
   a: "var(--color-bone)",
   b: "var(--color-blaze)",
   neutral: "var(--color-bone-dim)",
-  zombie: "var(--color-brand)",
+  zombie: "var(--color-paint-lime)",
 };
 
 /** Teren 200 × 120: tvoja ekipa (kost) lijevo, protivnik (narandžasta) desno. */
@@ -126,6 +126,31 @@ const plans: Record<string, Mark[]> = {
     { t: "route", d: "M107 65 L152 88", team: "zombie" },
   ],
 };
+
+const teamNames: Record<Team, string> = {
+  a: "Tvoja ekipa",
+  b: "Protivnik",
+  neutral: "Neutralno",
+  zombie: "Zombiji",
+};
+
+/* Siva oznaka znači nešto drugo u svakom scenariju. */
+const neutralNames: Record<string, string> = {
+  "Centralna zastava": "Zastava",
+  Predsjednik: "Predsjednik",
+  Zombi: "Preživjeli",
+};
+
+/** Ko se pojavljuje na skici, za legendu ispod table. */
+export function legendFor(mode: string): { name: string; color: string }[] {
+  const present = new Set((plans[mode] ?? []).flatMap((m) => ("team" in m ? [m.team] : [])));
+  return (["a", "b", "zombie", "neutral"] as Team[])
+    .filter((team) => present.has(team))
+    .map((team) => ({
+      name: team === "neutral" ? (neutralNames[mode] ?? teamNames.neutral) : teamNames[team],
+      color: color[team],
+    }));
+}
 
 /**
  * Skica scenarija na terenu: baze, zastave, igrači i pravci kretanja.

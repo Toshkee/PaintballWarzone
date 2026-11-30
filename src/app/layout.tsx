@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Archivo, JetBrains_Mono } from "next/font/google";
-import { INTRO_GATE } from "@/components/motion/intro-gate";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import { isConcept, site } from "@/content/site";
 import "./globals.css";
 
-// Archivo sa osom širine: uski i teški za naslove, normalni za tekst. Jedna porodica, jedan glas.
-const archivo = Archivo({
+// Bricolage sa osama veličine i širine: težak i stisnut za naslove, običan za tekst. Jedna porodica, jedan glas.
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  axes: ["opsz", "wdth"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -38,24 +37,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: site.themeColor,
-  colorScheme: "dark",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
       lang="sr-Latn-ME"
-      className={`${archivo.variable} ${mono.variable} antialiased`}
+      className={`${bricolage.variable} ${mono.variable} antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        {/* Kapija uvoda: odlučuje prije prvog iscrtavanja da li se uvod pušta (vidi Intro). */}
-        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
-      </head>
       <body>
         <a
           href="#sadrzaj"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:bg-bone focus:px-4 focus:py-3 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:bg-ink focus:px-4 focus:py-3 focus:text-concrete"
         >
           Preskoči na sadržaj
         </a>
