@@ -3,6 +3,14 @@ export const isConcept = true;
 
 const phoneDigits = "38269838200";
 
+/**
+ * Poruka koja se sama upiše kad neko krene da rezerviše, da u prvoj poruci
+ * stigne sve što treba za termin. WhatsApp to podržava (?text=); Viberov
+ * &draft= nije zvanično dokumentovan za obične brojeve, pa ga Viber može
+ * i preskočiti.
+ */
+const bookingText = encodeURIComponent("Zdravo! Želim termin.\nIgra: paintball / airsoft\nBroj igrača: \nDan: ");
+
 export const site = {
   name: "Warzone Podgorica",
   url: "https://paintballwarzone.me", // TODO: pravi domen
@@ -12,8 +20,8 @@ export const site = {
   phone: {
     display: "069 838 200",
     tel: `tel:+${phoneDigits}`,
-    viber: `viber://chat?number=%2B${phoneDigits}`,
-    whatsapp: `https://wa.me/${phoneDigits}`,
+    viber: `viber://chat?number=%2B${phoneDigits}&draft=${bookingText}`,
+    whatsapp: `https://wa.me/${phoneDigits}?text=${bookingText}`,
   },
   instagram: {
     paintball: "https://www.instagram.com/paintball_warzone_pg/",
@@ -30,8 +38,8 @@ export const site = {
 
 export const navigation = [
   { href: "#razlika", label: "Igre" },
-  { href: "#scenariji", label: "Scenariji" },
-  { href: "#ponuda", label: "Ponuda" },
   { href: "#cijene", label: "Cijene" },
+  { href: "#scenariji", label: "Scenariji" },
+  { href: "#pitanja", label: "Pitanja" },
   { href: "#lokacija", label: "Lokacija" },
 ] as const;

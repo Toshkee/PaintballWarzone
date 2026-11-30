@@ -21,8 +21,6 @@
   --text-h2--line-height: 0.92;
   --text-h3: clamp(1.65rem, 2.6vw, 2.4rem);
   --text-h3--line-height: 0.95;
-  --text-statement: clamp(1.35rem, 2.5vw, 2.35rem);
-  --text-statement--line-height: 1.18;
   --text-lead: clamp(1rem, 1.15vw, 1.125rem);
   --text-lead--line-height: 1.5;
   --text-phone: clamp(1.75rem, 3.2vw, 2.6rem);

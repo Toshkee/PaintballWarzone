@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { BookLink } from "./book-link";
 import { INTRO_REVEAL, ScrollTrigger, SplitText, gsap, reducedMotion } from "./motion/gsap";
 
 /**
@@ -131,13 +132,12 @@ export function Hero() {
               Stara kasarna kod Milenijuma, Podgorica. Opremu dobijaš na licu mjesta, ti samo dovedi ekipu.
             </p>
             <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a
+              <BookLink
                 data-magnet="0.2"
-                href={site.phone.viber}
                 className="bg-blaze px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-bone"
               >
                 Rezerviši termin
-              </a>
+              </BookLink>
               <a href={site.phone.tel} className="font-mono text-sm text-bone/85 transition-colors hover:text-bone">
                 {site.phone.display}
               </a>

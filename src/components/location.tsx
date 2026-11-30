@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { ChatButtons } from "./book-link";
 
 /**
  * Teren i kontakt: široka fotografija terena koja se pomjera sporije od
@@ -50,7 +51,7 @@ export function Location() {
           )}
         </div>
         <div data-reveal className="md:col-span-6 md:col-start-7">
-          <p className="text-bone-dim">Javi broj igrača i dan, odgovaramo brzo.</p>
+          <p className="text-bone-dim">Javi igru, broj igrača i dan, odgovaramo brzo.</p>
           <a
             href={site.phone.tel}
             data-scramble
@@ -58,27 +59,7 @@ export function Location() {
           >
             {site.phone.display}
           </a>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              data-magnet="0.2"
-              href={site.phone.viber}
-              className="bg-blaze px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-bone"
-            >
-              Viber
-            </a>
-            <a
-              href={site.phone.whatsapp}
-              className="border border-bone/40 px-6 py-3.5 transition-colors hover:border-bone hover:bg-bone hover:text-ink"
-            >
-              WhatsApp
-            </a>
-            <a
-              href={site.instagram.paintball}
-              className="border border-bone/40 px-6 py-3.5 transition-colors hover:border-bone hover:bg-bone hover:text-ink"
-            >
-              Instagram
-            </a>
-          </div>
+          <ChatButtons />
         </div>
       </div>
     </section>

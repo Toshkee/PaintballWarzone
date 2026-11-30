@@ -1,4 +1,5 @@
 import { isConcept, navigation, site } from "@/content/site";
+import { BookLink } from "./book-link";
 import { MobileMenu } from "./mobile-menu";
 
 export function SiteHeader() {
@@ -31,13 +32,12 @@ export function SiteHeader() {
           <a href={site.phone.tel} className="hidden font-mono text-sm text-bone/75 hover:text-bone md:block">
             {site.phone.display}
           </a>
-          <a
+          <BookLink
             data-magnet="0.2"
-            href={site.phone.viber}
             className="hidden border border-bone/40 px-4 py-2 text-sm font-medium md:inline-block transition-colors hover:border-bone hover:bg-bone hover:text-ink"
           >
             Rezerviši
-          </a>
+          </BookLink>
           <MobileMenu />
         </div>
       </div>

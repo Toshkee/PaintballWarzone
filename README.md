@@ -16,7 +16,7 @@ npm run lint
 ## Gdje je šta
 
 - `src/content/site.ts`: ime, telefon, linkovi, lokacija, `isConcept` (noindex + traka "Koncept")
-- `src/content/home.ts`: poređenje, kviz, scenariji, oprema, ponuda, cijene
+- `src/content/home.ts`: poređenje igara, scenariji, ponuda sa cijenama, pitanja
 - `src/components/`: sekcije strane
 - `assets/source/brand/`: logotipi kako su stigli od klijenta
 - `BRIEF.md`: šta je preuzeto sa Instagrama i šta još treba od vlasnika

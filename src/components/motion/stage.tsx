@@ -9,7 +9,6 @@ import { INTRO_REVEAL, SCROLL_LOCK, SCROLL_UNLOCK, ScrollTrigger, SplitText, fin
  *
  * - `data-reveal`: blok ispod pregiba izlazi odozdo kad stigne na ekran.
  * - `data-rise`: naslov izlazi red po red iz svoje osnovne linije.
- * - `data-scrub-words`: tekst se "pali" riječ po riječ dok se skroluje.
  * - `data-magnet`: dugme se naginje ka mišu.
  *
  * Ono što je već na ekranu pri učitavanju se ne dira, da ništa ne trepne.
@@ -135,23 +134,17 @@ export function MotionStage() {
                 }),
             });
           });
-
-        gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((el) => {
-          const split = SplitText.create(el, { type: "words" });
-          splits.push(split);
-          gsap.fromTo(
-            split.words,
-            { opacity: 0.12 },
-            {
-              opacity: 1,
-              stagger: 0.1,
-              ease: "none",
-              scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 50%", scrub: true },
-            },
-          );
-        });
       });
     });
+
+    /* Otvoreno pitanje (<details>) pomjeri sve ispod; `toggle` ne izlazi iz
+       elementa, pa se hvata u fazi spuštanja. */
+    let refreshing = 0;
+    const onToggle = () => {
+      cancelAnimationFrame(refreshing);
+      refreshing = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+    document.addEventListener("toggle", onToggle, true);
 
     /* Magnetna dugmad, samo za miš. */
     const magnets = finePointer()
@@ -180,6 +173,8 @@ export function MotionStage() {
 
     return () => {
       gone = true;
+      document.removeEventListener("toggle", onToggle, true);
+      cancelAnimationFrame(refreshing);
       fontCtx?.revert();
       splits.forEach((split) => split.revert());
       ctx.revert();

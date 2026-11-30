@@ -6,9 +6,9 @@ import { FieldDiagram } from "./field-diagram";
 import { ScrollTrigger, gsap, reducedMotion } from "./motion/gsap";
 
 /**
- * Osam scenarija, svaki sa skicom terena. Na velikom ekranu sekcija se zakuca
- * i kartice prolaze vodoravno dok se skroluje; skica se iscrta kad kartica
- * stigne. Na telefonu (i bez skripte) je to red koji se prevlači prstom.
+ * Osam scenarija, svaki sa skicom terena. Na velikom ekranu svih osam stoji
+ * u mreži 4 × 2 i skica se iscrta kad kartica stigne na ekran. Na telefonu
+ * (i bez skripte) je to red koji se prevlači prstom.
  */
 export function GameModes() {
   const root = useRef<HTMLElement>(null);
@@ -39,41 +39,17 @@ export function GameModes() {
     };
 
     const mm = gsap.matchMedia();
+    /* Mreža: kartice u istom redu kreću jedna za drugom. */
     mm.add("(min-width: 1024px)", () => {
-      const q = gsap.utils.selector(node);
-      const track = q("[data-track]")[0] as HTMLElement;
-      track.style.overflowX = "visible";
-      const distance = () => track.scrollWidth - track.clientWidth;
-      const slide = gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: q("[data-pin]")[0],
-          start: "top top",
-          end: () => `+=${distance()}`,
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
-      });
-      gsap.to(q("[data-progress]"), {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: { trigger: q("[data-pin]")[0], start: "top top", end: () => `+=${distance()}`, scrub: 0.8 },
-      });
-      q("[data-mission]").forEach((card) => {
+      node.querySelectorAll("[data-mission]").forEach((card, i) => {
         const tl = sketch(card);
         ScrollTrigger.create({
           trigger: card,
-          containerAnimation: slide,
-          start: "left 85%",
+          start: "top 85%",
           once: true,
-          onEnter: () => tl.play(),
+          onEnter: () => tl.delay((i % 4) * 0.12).play(),
         });
       });
-      return () => {
-        track.style.overflowX = "";
-      };
     });
 
     /* Telefon: skice se iscrtaju kad sekcija stigne, traka prati prevlačenje. */
@@ -99,7 +75,7 @@ export function GameModes() {
 
   return (
     <section ref={root} id="scenariji" aria-labelledby="scenariji-title" className="relative border-y border-line bg-ink-2">
-      <div data-pin className="flex flex-col justify-center overflow-hidden py-20 md:py-28 lg:min-h-svh lg:pt-28 lg:pb-16">
+      <div className="overflow-hidden py-20 md:py-28">
         <div className="flex w-full flex-wrap items-end justify-between gap-8 px-5 md:px-10 lg:px-14">
           <h2 id="scenariji-title" data-rise className="display text-h2">
             Osam
@@ -110,7 +86,7 @@ export function GameModes() {
             <p className="text-bone/80">
               Za obje igre, na istom terenu. Sudija objasni pravila prije svake partije, a mijenjate ih koliko hoćete.
             </p>
-            <div aria-hidden="true" className="mt-5 h-px bg-line">
+            <div aria-hidden="true" className="mt-5 h-px bg-line lg:hidden">
               <div data-progress className="h-full origin-left scale-x-[0.08] bg-bone" />
             </div>
           </div>
@@ -118,18 +94,18 @@ export function GameModes() {
 
         <ol
           data-track
-          className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 scroll-px-5 [scrollbar-width:none] md:px-10 lg:px-14"
+          className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 scroll-px-5 [scrollbar-width:none] md:px-10 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-14 lg:pb-0"
         >
           {gameModes.map((mode) => (
             <li
               key={mode.name}
               data-mission
-              className="flex w-[82vw] shrink-0 snap-start flex-col border border-line bg-ink sm:w-[26rem]"
+              className="flex w-[82vw] shrink-0 snap-start flex-col border border-line bg-ink sm:w-[26rem] lg:w-auto"
             >
-              <div className="border-b border-line p-6">
+              <div className="border-b border-line p-6 lg:p-5">
                 <FieldDiagram mode={mode.name} />
               </div>
-              <div className="p-6">
+              <div className="p-6 lg:p-5">
                 <h3 className="display text-h3">{mode.name}</h3>
                 <p className="mt-3 leading-snug text-bone/75">{mode.text}</p>
               </div>

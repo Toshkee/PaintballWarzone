@@ -6,7 +6,7 @@ import { games } from "@/content/home";
  */
 export function Games() {
   return (
-    <section id="razlika" aria-labelledby="razlika-title" className="px-5 pb-20 md:px-10 md:pb-32 lg:px-14">
+    <section id="razlika" aria-labelledby="razlika-title" className="px-5 py-20 md:px-10 md:py-32 lg:px-14">
       <h2 id="razlika-title" data-rise className="display text-h2">
         Dvije igre,
         <br />
