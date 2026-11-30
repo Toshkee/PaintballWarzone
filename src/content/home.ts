@@ -165,6 +165,6 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Kako da rezervišem?",
-    a: `Pošalji poruku na Viber ili WhatsApp na ${site.phone.display}: koja igra, koliko igrača i koji dan. Odgovaramo brzo.`,
+    a: `Pošalji poruku na WhatsApp na ${site.phone.display}: koja igra, koliko igrača i koji dan. Odgovaramo brzo.`,
   },
 ];

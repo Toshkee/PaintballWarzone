@@ -87,8 +87,8 @@ export function MobileMenu() {
             <a href={site.phone.tel} className="block font-mono text-phone">
               {site.phone.display}
             </a>
-            <a href={site.phone.viber} className="mt-5 block bg-blaze py-4 text-center font-semibold text-ink">
-              Rezerviši na Viberu
+            <a href={site.phone.whatsapp} className="mt-5 block bg-blaze py-4 text-center font-semibold text-ink">
+              Rezerviši na WhatsAppu
             </a>
           </div>
         </div>,
